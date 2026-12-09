@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Signed AAB and APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -12,17 +12,39 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Setup Capacitor & Build APK
+      - name: Build Signed AAB & APK
         run: |
           mkdir -p www && cp index.html www/
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Arena Savunma" "com.arena.savunma" --web-dir www
+          npx cap init "Kiyamet Arenasi" "com.alibt.kiyametarenasi" --web-dir www
           npx cap add android
           echo 'subprojects { configurations.all { resolutionStrategy.eachDependency { if (requested.group == "org.jetbrains.kotlin") { useVersion("1.8.22") } } } }' >> android/build.gradle
-          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          keytool -genkey -v -keystore android/app/release.keystore -alias kiyametkey -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=KiyametArenasi, OU=Game, O=Studio, L=Istanbul, S=Istanbul, C=TR"
+          cat << 'EOF' >> android/app/build.gradle
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file('release.keystore')
+                      storePassword '123456'
+                      keyAlias 'kiyametkey'
+                      keyPassword '123456'
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                      minifyEnabled false
+                  }
+              }
+          }
+          EOF
+          cd android && chmod +x gradlew && ./gradlew bundleRelease assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: Arena-Savunma-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          
+          name: PlayStore-AAB-ve-APK
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/release.keystore
+            
