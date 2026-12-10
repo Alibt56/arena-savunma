@@ -1,4 +1,4 @@
-name: Build Signed AAB and APK
+name: Build PlayStore AAB and APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -12,7 +12,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Build Signed AAB & APK
+      - name: Setup Capacitor, Icon & Signing
         run: |
           mkdir -p www && cp index.html www/
           npm init -y
@@ -20,7 +20,31 @@ jobs:
           npx cap init "Kiyamet Arenasi" "com.alibt.kiyametarenasi" --web-dir www
           npx cap add android
           echo 'subprojects { configurations.all { resolutionStrategy.eachDependency { if (requested.group == "org.jetbrains.kotlin") { useVersion("1.8.22") } } } }' >> android/build.gradle
-          keytool -genkey -v -keystore android/app/release.keystore -alias kiyametkey -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=KiyametArenasi, OU=Game, O=Studio, L=Istanbul, S=Istanbul, C=TR"
+          python3 -c '
+          import struct, zlib, os
+          def make_png(w, h):
+              raw = bytearray()
+              for y in range(h):
+                  raw.append(0)
+                  for x in range(w):
+                      dx, dy = x - w/2, y - h/2
+                      d = (dx*dx + dy*dy)**0.5
+                      if d < w*0.36: r,g,b = (239, 35, 60)
+                      elif d < w*0.44: r,g,b = (255, 183, 3)
+                      else: r,g,b = (15, 23, 42)
+                      if abs(dx) < w*0.05 and abs(dy) < h*0.24: r,g,b = (255, 255, 255)
+                      if abs(dy - h*0.08) < h*0.04 and abs(dx) < w*0.16: r,g,b = (255, 215, 0)
+                      raw.extend([r, g, b, 255])
+              def chunk(t, d):
+                  return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+              return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(bytes(raw))) + chunk(b"IEND", b"")
+          for root, dirs, files in os.walk("android/app/src/main/res"):
+              for f in files:
+                  if f.startswith("ic_launcher") and f.endswith(".png"):
+                      open(os.path.join(root, f), "wb").write(make_png(192, 192))
+          '
+          keytool -genkey -v -keystore android/app/release.keystore -alias kiyametkey -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=KiyametArenasi, OU=GameStudio, O=Alibt, L=Istanbul, S=Istanbul, C=TR"
+          keytool -list -v -keystore android/app/release.keystore -alias kiyametkey -storepass 123456 > android/app/imza-bilgileri.txt
           cat << 'EOF' >> android/app/build.gradle
           android {
               signingConfigs {
@@ -42,9 +66,16 @@ jobs:
           cd android && chmod +x gradlew && ./gradlew bundleRelease assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: PlayStore-AAB-ve-APK
+          name: 1-Android-APK-Indir
+          path: android/app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 2-PlayStore-AAB-Indir
+          path: android/app/build/outputs/bundle/release/app-release.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 3-PlayStore-Imza-Anahtari-Keystore
           path: |
-            android/app/build/outputs/bundle/release/app-release.aab
-            android/app/build/outputs/apk/release/app-release.apk
             android/app/release.keystore
+            android/app/imza-bilgileri.txt
             
