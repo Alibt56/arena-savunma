@@ -9,21 +9,21 @@
   body { background: #04060a; color: #fff; overflow: hidden; touch-action: none; }
   canvas { display: block; width: 100vw; height: 100vh; }
   #splash-screen { position: fixed; inset: 0; background: radial-gradient(circle at center, #161f33 0%, #030508 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 50; transition: opacity 0.5s; }
-  .splash-logo { font-size: 2.4rem; font-weight: 900; letter-spacing: 2px; background: linear-gradient(135deg, #ff2a5f, #ff9e00, #ffe600); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 22px rgba(255,42,95,0.65)); }
+  .splash-logo { font-size: 2.3rem; font-weight: 900; letter-spacing: 2px; background: linear-gradient(135deg, #ff2a5f, #ff9e00, #ffe600); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .load-bar { width: 230px; height: 7px; background: #182032; border-radius: 4px; margin-top: 20px; overflow: hidden; border: 1px solid #334155; }
   #load-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff2a5f, #ffb703); transition: width 0.08s; }
-  .screen { position: fixed; inset: 0; background: radial-gradient(circle at 50% 25%, rgba(15,23,42,0.45), rgba(3,5,9,0.92)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; z-index: 10; overflow-y: auto; backdrop-filter: blur(4px); }
+  .screen { position: fixed; inset: 0; background: radial-gradient(circle at 50% 25%, rgba(15,23,42,0.45), rgba(3,5,9,0.92)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; z-index: 10; overflow-y: auto; backdrop-filter: blur(5px); }
   .hidden { display: none !important; }
-  .hero-badge { background: linear-gradient(90deg, rgba(255,42,95,0.2), rgba(255,183,3,0.2)); border: 1px solid #ffb703; color: #ffd166; padding: 4px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 900; letter-spacing: 2.5px; margin-bottom: 6px; }
-  h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: 1px; color: #fff; text-shadow: 0 0 28px rgba(255,59,59,0.85), 0 4px 12px #000; text-align: center; margin-bottom: 10px; }
-  h2 { font-size: 1.2rem; color: #ffd700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.2px; text-shadow: 0 2px 8px #000; }
-  .stats-bar { display: flex; gap: 16px; background: rgba(15,23,42,0.85); padding: 8px 20px; border-radius: 25px; margin-bottom: 14px; border: 1px solid rgba(255,215,0,0.45); font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,0.6); }
-  .btn { background: linear-gradient(135deg, #ef233c, #9d0208); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 13px 20px; font-size: 1rem; font-weight: 800; border-radius: 15px; margin: 5px; cursor: pointer; width: 255px; text-align: center; box-shadow: 0 6px 18px rgba(239,35,60,0.45); transition: transform 0.1s; }
+  .hero-badge { background: rgba(255,183,3,0.16); border: 1px solid #ffb703; color: #ffd166; padding: 4px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 900; letter-spacing: 2.5px; margin-bottom: 6px; }
+  h1 { font-size: 2.4rem; font-weight: 900; color: #fff; text-shadow: 0 0 28px rgba(255,59,59,0.85), 0 4px 12px #000; text-align: center; margin-bottom: 10px; }
+  h2 { font-size: 1.15rem; color: #ffd700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.2px; }
+  .stats-bar { display: flex; gap: 16px; background: rgba(15,23,42,0.88); padding: 8px 20px; border-radius: 25px; margin-bottom: 14px; border: 1px solid rgba(255,215,0,0.45); font-weight: 800; }
+  .btn { background: linear-gradient(135deg, #ef233c, #9d0208); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 13px 20px; font-size: 1rem; font-weight: 800; border-radius: 15px; margin: 5px; cursor: pointer; width: 255px; text-align: center; box-shadow: 0 6px 18px rgba(239,35,60,0.45); }
   .btn:active { transform: scale(0.95); }
-  .btn-blue { background: linear-gradient(135deg, #0077b6, #023e8a); box-shadow: 0 6px 18px rgba(0,119,182,0.4); }
-  .btn-purple { background: linear-gradient(135deg, #7209b7, #3a0ca3); box-shadow: 0 6px 18px rgba(114,9,183,0.4); }
+  .btn-blue { background: linear-gradient(135deg, #0077b6, #023e8a); }
+  .btn-purple { background: linear-gradient(135deg, #7209b7, #3a0ca3); }
   .btn-gold { background: linear-gradient(135deg, #ffb703, #fb8500); color: #111; }
-  .btn-dark { background: rgba(24,33,52,0.88); box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid rgba(148,163,184,0.3); }
+  .btn-dark { background: rgba(24,33,52,0.9); border: 1px solid rgba(148,163,184,0.3); }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 470px; margin-bottom: 12px; max-height: 52vh; overflow-y: auto; padding: 4px; }
   .card { background: linear-gradient(180deg, rgba(28,38,58,0.94), rgba(13,19,33,0.96)); border: 2px solid #334155; border-radius: 14px; padding: 9px 6px; text-align: center; cursor: pointer; }
   .card.selected { border-color: #00f2fe; box-shadow: 0 0 16px rgba(0,242,254,0.5); }
@@ -38,15 +38,19 @@
   .tag-rare { background: #0077b6; color: #caf0f8; }
   .tag-legendary { background: linear-gradient(90deg, #ffb703, #fb8500); color: #000; }
   .stars { color: #ffd700; font-size: 0.85rem; margin: 4px 0; }
-  .max-star { color: #ff3b3b; font-weight: 900; text-shadow: 0 0 8px #ffd700; }
+  .max-star { color: #ff3b3b; font-weight: 900; }
+  /* MODERN HUD & KARAKTER DURUM PENCERESİ */
   #hud { position: fixed; top: 8px; left: 8px; right: 8px; pointer-events: none; z-index: 5; }
-  .xp-wrap { width: 100%; height: 18px; background: rgba(0,0,0,0.82); border-radius: 9px; overflow: hidden; border: 1px solid #475569; margin-bottom: 8px; position: relative; }
-  #xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #00b4d8, #48cae4); transition: width 0.1s; }
-  #xp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; text-shadow: 1px 1px 2px #000; }
+  .xp-wrap { width: 100%; height: 17px; background: rgba(5,8,15,0.85); border-radius: 9px; overflow: hidden; border: 1px solid #475569; margin-bottom: 8px; position: relative; }
+  #xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #00b4d8, #38bdf8); transition: width 0.1s; }
+  #xp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 900; text-shadow: 1px 1px 2px #000; }
   .hud-top { display: flex; justify-content: space-between; align-items: flex-start; }
   .hud-left { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
-  .hud-pill { background: rgba(15,23,42,0.88); padding: 6px 12px; border-radius: 12px; border: 1px solid #334155; font-size: 0.88rem; font-weight: bold; }
-  #mini-stats { background: rgba(10,15,26,0.92); border: 1px solid #00f2fe; border-radius: 12px; padding: 8px 10px; font-size: 0.74rem; line-height: 1.45; color: #e2e8f0; width: 155px; box-shadow: 0 4px 15px rgba(0,0,0,0.7); }
+  .hud-pill { background: rgba(15,23,42,0.88); padding: 6px 12px; border-radius: 12px; border: 1px solid #334155; font-size: 0.86rem; font-weight: bold; backdrop-filter: blur(4px); }
+  #mini-stats { background: linear-gradient(160deg, rgba(15,23,42,0.94), rgba(9,13,22,0.96)); border: 1px solid rgba(56,189,248,0.55); border-radius: 14px; padding: 10px 12px; width: 185px; box-shadow: 0 8px 24px rgba(0,0,0,0.75); backdrop-filter: blur(6px); }
+  .stat-line { display: flex; justify-content: space-between; font-size: 0.74rem; margin-bottom: 4px; color: #cbd5e1; }
+  .stat-line b { color: #fff; }
+  .mini-bar { width: 100%; height: 5px; background: #1e293b; border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
   .hud-btns { pointer-events: auto; display: flex; gap: 8px; }
   .big-icon-btn { background: linear-gradient(180deg, #242f49, #151c2c); border: 2px solid #ffd700; color: #fff; padding: 10px 14px; border-radius: 14px; font-weight: 900; font-size: 1.05rem; cursor: pointer; }
   #banner-msg { position: fixed; top: 22%; width: 100%; text-align: center; font-size: 1.35rem; font-weight: 900; color: #ffd700; text-shadow: 0 2px 14px #000; pointer-events: none; z-index: 6; }
@@ -56,7 +60,7 @@
 <body>
 <div id="splash-screen">
   <div class="splash-logo">⚔️ KIYAMET ARENASI</div>
-  <div style="color:#94a3b8;font-size:0.85rem;margin-top:6px;">Elit Birlikler Konuşlanıyor...</div>
+  <div style="color:#94a3b8;font-size:0.85rem;margin-top:6px;">Savaş Alanı Yükleniyor...</div>
   <div class="load-bar"><div id="load-fill"></div></div>
 </div>
 <canvas id="gameCanvas"></canvas>
@@ -67,7 +71,7 @@
     <div class="hud-left">
       <div style="display:flex;gap:6px;align-items:center;">
         <div class="hud-pill">💀 <span id="hud-score">0</span></div>
-        <button class="hud-pill" style="border-color:#00f2fe;color:#00f2fe;cursor:pointer;" onclick="toggleMiniStats()">📊 Durum</button>
+        <button class="hud-pill" style="border-color:#38bdf8;color:#38bdf8;cursor:pointer;" onclick="toggleMiniStats()">🛡️ Durum</button>
       </div>
       <div id="mini-stats" class="hidden"></div>
     </div>
@@ -80,7 +84,7 @@
 <div id="banner-msg" class="hidden"></div>
 
 <div id="menu-screen" class="screen hidden">
-  <div class="hero-badge">SURVIVAL ACTION</div>
+  <div class="hero-badge">ELITE SURVIVAL</div>
   <h1>⚔️ KIYAMET ARENASI</h1>
   <div class="stats-bar"><span>🏆 En Yüksek Skor: <span id="menu-best">0</span></span></div>
   <button class="btn" onclick="startGame()">🔥 SAVAŞA BAŞLA</button>
@@ -91,7 +95,7 @@
 </div>
 
 <div id="char-screen" class="screen hidden">
-  <h2>🥷 SAVAŞÇI SEÇ (5 KARAKTER)</h2>
+  <h2>🥷 SAVAŞÇI SEÇ</h2>
   <div id="char-list" class="grid"></div>
   <h2>🌍 BİYOM SEÇ</h2>
   <div id="map-list" class="grid" style="max-height:none;"></div>
@@ -148,13 +152,13 @@
   <button class="btn btn-dark" onclick="openScreen('menu-screen')">🏠 ANA MENÜ</button>
 </div>
 <script>
-let save = JSON.parse(localStorage.getItem('zombieArenaV5')) || {
+let save = JSON.parse(localStorage.getItem('zombieArenaV6')) || {
   bestScore: 0, char: 'knight', map: 'desert',
   unlockedSkills: ['multi', 'turret', 'frost'],
   unlockedZombies: ['normal'],
   settings: { fps: 60, sound: true, music: true, vib: true, gfx: 'high' }
 };
-function saveData() { localStorage.setItem('zombieArenaV5', JSON.stringify(save)); }
+function saveData() { localStorage.setItem('zombieArenaV6', JSON.stringify(save)); }
 
 const CHARACTERS = [
   { id: 'knight', name: 'Kılıç Ustası', weapon: 'melee', skin: '#f1c27d', armor: '#1d4ed8', visor: '#38bdf8', unlock: 0, hp: 145, dmg: 1.3, spd: 1.08, desc: 'Yakın mesafe plazma kılıcı' },
@@ -165,9 +169,9 @@ const CHARACTERS = [
 ];
 
 const MAPS = [
-  { id: 'desert', name: '🏜️ Kızıl Çöl', base: '#c49154', noise1: '#b07c3f', noise2: '#d6a569', grid: 'rgba(120,75,25,0.12)' },
-  { id: 'snow', name: '❄️ Buzul Vadi', base: '#d4e2f0', noise1: '#bdd0e3', noise2: '#e8f1fa', grid: 'rgba(70,110,150,0.12)' },
-  { id: 'steppe', name: '🌾 Yaban Bozkır', base: '#50663e', noise1: '#425432', noise2: '#60784b', grid: 'rgba(25,40,15,0.14)' }
+  { id: 'desert', name: '🏜️ Kızıl Çöl', base: '#c49154', noise1: '#b07c3f', noise2: '#d6a569' },
+  { id: 'snow', name: '❄️ Buzul Vadi', base: '#d4e2f0', noise1: '#bdd0e3', noise2: '#e8f1fa' },
+  { id: 'steppe', name: '🌾 Yaban Bozkır', base: '#50663e', noise1: '#425432', noise2: '#60784b' }
 ];
 
 const SKILLS_POOL = [
@@ -176,8 +180,8 @@ const SKILLS_POOL = [
   { id: 'magnet', rarity: 'common', icon: '🧲', name: 'Güçlü Mıknatıs', desc: 'XP ve Altın çekim alanı' },
   { id: 'luck', rarity: 'common', icon: '🍀', name: 'Hazine Şansı', desc: 'Altın ve Efsanevi kart şansı' },
   { id: 'regen', rarity: 'rare', icon: '💖', name: 'Nanobot İyileşme', desc: 'Saniyede otomatik can yeniler' },
-  { id: 'frost', rarity: 'rare', icon: '❄️', name: 'Buzul Dalgası', desc: 'Etrafındaki zombileri dondurup yavaşlatır' },
-  { id: 'poison', rarity: 'rare', icon: '☣️', name: 'Zehir Bulutu', desc: 'Yere asit havuzu bırakarak zombileri eritir' },
+  { id: 'frost', rarity: 'rare', icon: '❄️', name: 'Buzul Dalgası', desc: 'Etrafındaki zombileri dondurur' },
+  { id: 'poison', rarity: 'rare', icon: '☣️', name: 'Zehir Bulutu', desc: 'Yere asit havuzu bırakır' },
   { id: 'hammer', rarity: 'rare', icon: '🔨', name: 'Ağır Balyoz', desc: 'Etrafa dönen yıkıcı balyozlar' },
   { id: 'ricochet', rarity: 'rare', icon: '💠', name: 'Seken Enerji', desc: 'Mermiler düşmanlara seker' },
   { id: 'orbit', rarity: 'rare', icon: '🔥', name: 'Alev Halkası', desc: 'Etrafında dönen yakıcı ateş küreleri' },
@@ -190,7 +194,7 @@ const SKILLS_POOL = [
 const ZOMBIE_TYPES = [
   { id: 'normal', name: 'Elit Enfekte', color: '#4d7c0f', armor: '#1e293b', core: '#84cc16', r: 15, desc: 'Zırh kalıntılı standart savaşçı zombi.' },
   { id: 'runner', name: 'Siber Avcı', color: '#ea580c', armor: '#27272a', core: '#fb923c', r: 13, desc: 'Hızlı koşar, mor XP kristali düşürür.' },
-  { id: 'spitter', name: 'Asit Mutanttı', color: '#65a30d', armor: '#14532d', core: '#a3e635', r: 16, desc: 'Uzaktan zehirli asit topu fırlatır.' },
+  { id: 'spitter', name: 'Asit Mutantı', color: '#65a30d', armor: '#14532d', core: '#a3e635', r: 16, desc: 'Uzaktan zehirli asit topu fırlatır.' },
   { id: 'tank', name: 'Zırhlı Goliath', color: '#581c87', armor: '#090d16', core: '#c084fc', r: 23, desc: 'Ağır metal zırhlıdır, altın XP düşürür.' },
   { id: 'ghost', name: 'Plazma Hayaleti', color: '#0891b2', armor: '#164e63', core: '#22d3ee', r: 14, desc: 'Yarı saydamdır ve hızlı süzülür.' },
   { id: 'boss_lord', name: 'Kıyamet Lordu (BOSS)', color: '#991b1b', armor: '#090d16', core: '#ef4444', r: 38, desc: 'Şok dalgası vurur ve koşucu çağırır.' },
@@ -255,7 +259,7 @@ function playSfx(type) {
   } catch(e){}
 }
 function vibrate(ms) { if (save.settings.vib && navigator.vibrate) navigator.vibrate(ms); }
- let settingsFromGame = false, showStatsPanel = false;
+let settingsFromGame = false, showStatsPanel = false;
 function toggleMiniStats() { showStatsPanel = !showStatsPanel; document.getElementById('mini-stats').classList.toggle('hidden', !showStatsPanel); }
 function openScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden')); if (id) document.getElementById(id).classList.remove('hidden'); updateMenus(); }
 function closeModal(id) { document.getElementById(id).classList.add('hidden'); if (game) game.paused = false; }
@@ -270,8 +274,7 @@ function quitToMenu() { game = null; document.getElementById('hud').classList.ad
 
 function openCollection(tab) {
   openScreen('collection-screen');
-  const grid = document.getElementById('collection-grid');
-  grid.innerHTML = '';
+  const grid = document.getElementById('collection-grid'); grid.innerHTML = '';
   if (tab === 'skills') {
     SKILLS_POOL.forEach(s => {
       const un = save.unlockedSkills.includes(s.id);
@@ -292,8 +295,7 @@ function openCollection(tab) {
 
 function updateMenus() {
   document.getElementById('menu-best').innerText = save.bestScore;
-  const charDiv = document.getElementById('char-list');
-  charDiv.innerHTML = '';
+  const charDiv = document.getElementById('char-list'); charDiv.innerHTML = '';
   CHARACTERS.forEach(c => {
     const un = save.bestScore >= c.unlock;
     charDiv.innerHTML += `<div class="card ${save.char===c.id?'selected':''} ${!un?'locked':''}" onclick="if(${un}){save.char='${c.id}';saveData();updateMenus();}">
@@ -301,8 +303,7 @@ function updateMenus() {
       <b style="font-size:0.82rem;">${c.name}</b><br><small style="font-size:0.68rem;">${un ? c.desc : '🔒 ' + c.unlock + ' Skor'}</small></div>`;
   });
 
-  const mapDiv = document.getElementById('map-list');
-  mapDiv.innerHTML = '';
+  const mapDiv = document.getElementById('map-list'); mapDiv.innerHTML = '';
   MAPS.forEach(m => {
     mapDiv.innerHTML += `<div class="card ${save.map===m.id?'selected':''}" onclick="save.map='${m.id}';saveData();updateMenus();">
       <div style="width:100%;height:18px;background:${m.base};border:1px solid #444;margin-bottom:5px;border-radius:4px;"></div>
@@ -340,8 +341,8 @@ function renderIngameShop() {
   const items = [
     { id: 'heal', icon: '🧪', name: 'Can İksiri', desc: '+50 Can Yeniler', cost: 25 },
     { id: 'dmg', icon: '⚔️', name: 'Silah Gücü', desc: '+%15 Saldırı Hasarı', cost: 40 + game.shopCounts.dmg * 25 },
-    { id: 'spd', icon: '👢', name: 'Çeviklik Botu', desc: '+%4 Koşu Hızı (Dengeli)', cost: 35 + game.shopCounts.spd * 20 },
-    { id: 'armor', icon: '🛡️', name: 'Zırh Plakası', desc: '+%8 Hasar Azaltma', cost: 40 + game.shopCounts.armor * 25 }
+    { id: 'spd', icon: '👢', name: 'Çeviklik Botu', desc: '+%4 Koşu Hızı', cost: 35 + game.shopCounts.spd * 20 },
+    { id: 'armor', icon: '🛡️', name: 'Zırh Plakası', desc: '+%8 Savunma Zırhı', cost: 40 + game.shopCounts.armor * 25 }
   ];
   document.getElementById('ingame-shop-list').innerHTML = items.map(it => `
     <div class="card" onclick="buyIngame('${it.id}', ${it.cost})">
@@ -358,19 +359,18 @@ function buyIngame(id, cost) {
   playSfx('pickup'); renderIngameShop();
 }
 
+// KARE ÇİZGİSİZ, TAMAMEN DOĞAL DOKULU ZEMİN OLUŞTURUCU
 function createGroundPattern(mapObj) {
-  const off = document.createElement('canvas'); off.width = 256; off.height = 256;
+  const off = document.createElement('canvas'); off.width = 512; off.height = 512;
   const octx = off.getContext('2d');
-  octx.fillStyle = mapObj.base; octx.fillRect(0, 0, 256, 256);
-  octx.strokeStyle = mapObj.grid; octx.lineWidth = 1;
-  octx.strokeRect(0, 0, 256, 256);
-  for (let i = 0; i < 380; i++) {
+  octx.fillStyle = mapObj.base; octx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 950; i++) {
     octx.fillStyle = i % 2 === 0 ? mapObj.noise1 : mapObj.noise2;
-    octx.globalAlpha = 0.25;
-    octx.beginPath(); octx.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 3.5, 0, Math.PI * 2); octx.fill();
+    octx.globalAlpha = 0.22;
+    octx.beginPath(); octx.arc(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 5, 0, Math.PI * 2); octx.fill();
   }
   return ctx.createPattern(off, 'repeat');
-                                                                                                 }
+}
  const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 let W, H;
@@ -378,7 +378,7 @@ function resize() { W = canvas.width = window.innerWidth; H = canvas.height = wi
 window.addEventListener('resize', resize); resize();
 
 let game = null;
-const ZOOM = 0.78; // GENİŞ KAMERA AÇISI
+const ZOOM = 0.78;
 let joy = { active: false, sx: 0, sy: 0, dx: 0, dy: 0 };
 
 window.addEventListener('pointerdown', e => {
@@ -558,7 +558,6 @@ function update(dt) {
   game.timers.orb += dt;
   if (game.timers.orb >= 20 && game.skillOrbs.length < 2) { game.timers.orb = 0; spawnSkillOrb(); }
 
-  // Haritada Rastgele Çıkan Yıldız Yükseltme Küresi Toplama
   for (let i = game.skillOrbs.length - 1; i >= 0; i--) {
     const orb = game.skillOrbs[i]; orb.pulse += 5 * dt;
     if (Math.hypot(p.x - orb.x, p.y - orb.y) < 28) {
@@ -572,7 +571,7 @@ function update(dt) {
       } else { game.gold += 35; showBanner('⬆️ TÜM YETENEKLER MAX! +35 ALTIN', '#ffd700'); }
       playSfx('upgrade'); vibrate(100);
     }
-  }
+     }
    let targetObj = null, targetDist = 9999;
   game.enemies.forEach(e => { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < targetDist) { targetDist = d; targetObj = e; } });
   game.crates.forEach(cr => { const d = Math.hypot(cr.x - p.x, cr.y - p.y); if (d < 140 && d < targetDist) { targetDist = d; targetObj = cr; } });
@@ -713,8 +712,7 @@ function update(dt) {
   }
 
   for (let i = game.bullets.length - 1; i >= 0; i--) {
-    const b = game.bullets[i];
-    b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+    const b = game.bullets[i]; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     if (b.life <= 0) { game.bullets.splice(i, 1); continue; }
     for (let c = game.crates.length - 1; c >= 0; c--) {
       const cr = game.crates[c];
@@ -744,8 +742,7 @@ function update(dt) {
   }
 
   for (let i = game.hammers.length - 1; i >= 0; i--) {
-    const h = game.hammers[i];
-    h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 420 * dt; h.rot += 15 * dt; h.life -= dt;
+    const h = game.hammers[i]; h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 420 * dt; h.rot += 15 * dt; h.life -= dt;
     game.enemies.forEach(e => { if (Math.hypot(h.x - e.x, h.y - e.y) < e.r + 16) e.hp -= p.dmg * 18 * dt; });
     if (h.life <= 0) game.hammers.splice(i, 1);
   }
@@ -760,8 +757,7 @@ function update(dt) {
   const orbitCount = game.skills.orbit || 0;
 
   for (let i = game.enemies.length - 1; i >= 0; i--) {
-    const e = game.enemies[i];
-    e.walkPhase += 10 * dt;
+    const e = game.enemies[i]; e.walkPhase += 10 * dt;
     if (e.atkCooldown > 0) e.atkCooldown -= dt;
     if (e.lungeAnim > 0) e.lungeAnim -= dt;
     if (e.freezeTimer > 0) e.freezeTimer -= dt;
@@ -851,7 +847,19 @@ function update(dt) {
   document.getElementById('hud-score').innerText = game.score;
   document.getElementById('hud-gold').innerText = game.gold;
   if (showStatsPanel) {
-    document.getElementById('mini-stats').innerHTML = `❤️ Can: <b>${Math.ceil(p.hp)}/${p.maxHp}</b><br>⚔️ Hasar: <b>${Math.round(p.dmg)}</b><br>👟 Hız: <b>${Math.round(p.spd)}</b><br>🛡️ Zırh: <b>%${Math.round(p.armor*100)}</b><br>🍀 Şans: <b>%${Math.round(p.luck*100)}</b>`;
+    const hpPct = Math.max(0, p.hp / p.maxHp * 100);
+    const shPct = Math.min(100, (p.shieldTimer / 6) * 100);
+    const ownedCount = Object.keys(game.skills).length;
+    document.getElementById('mini-stats').innerHTML = `
+      <div style="font-weight:900;color:#38bdf8;margin-bottom:5px;border-bottom:1px solid #1e293b;padding-bottom:3px;">🥷 SAVAŞÇI DURUMU</div>
+      <div class="stat-line"><span>❤️ Can:</span><b>${Math.ceil(p.hp)} / ${p.maxHp}</b></div>
+      <div class="mini-bar"><div style="width:${hpPct}%;height:100%;background:#22c55e;"></div></div>
+      <div class="stat-line"><span>🛡️ Kalkan:</span><b>${p.shieldTimer > 0 ? p.shieldTimer.toFixed(1)+' sn' : 'Pasif'}</b></div>
+      <div class="mini-bar"><div style="width:${shPct}%;height:100%;background:#00f2fe;"></div></div>
+      <div class="stat-line"><span>🔰 Zırh Defansı:</span><b>%${Math.round(p.armor*100)}</b></div>
+      <div class="stat-line"><span>⚔️ Saldırı Gücü:</span><b>${Math.round(p.dmg)}</b></div>
+      <div class="stat-line"><span>👟 Hız / 🍀 Şans:</span><b>${Math.round(p.spd)} / %${Math.round(p.luck*100)}</b></div>
+      <div class="stat-line"><span>⚡ Aktif Yetenek:</span><b>${ownedCount} Adet</b></div>`;
   }
 }
 
@@ -882,59 +890,106 @@ function draw(dt) {
   }
 
   const p = game.player;
-  ctx.save();
-  ctx.translate(W / 2, H / 2);
-  ctx.scale(ZOOM, ZOOM);
-  ctx.translate(-p.x, -p.y);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(ZOOM, ZOOM); ctx.translate(-p.x, -p.y);
 
   const viewW = W / ZOOM, viewH = H / ZOOM;
   ctx.fillStyle = game.pattern;
   ctx.fillRect(p.x - viewW/2 - 60, p.y - viewH/2 - 60, viewW + 120, viewH + 120);
 
-  const cell = 190;
+  // KARE BÖLMESİZ, 5 FARKLI DOĞAL SÜSLEMELİ HARİTA OBJE MOTORU
+  const cell = 210;
   const sx = Math.floor((p.x - viewW/2) / cell) * cell, sy = Math.floor((p.y - viewH/2) / cell) * cell;
   for (let x = sx; x < p.x + viewW/2 + cell; x += cell) {
     for (let y = sy; y < p.y + viewH/2 + cell; y += cell) {
       const h = Math.abs(Math.sin(x * 19.19 + y * 47.47) * 9973), f = h - Math.floor(h);
-      const dx = x + (f * 115), dy = y + (((f * 13) % 1) * 115);
+      const variant = Math.floor(f * 5); // 0..4 arası 5 farklı dekorasyon çeşidi
+      const dx = x + (((f * 7) % 1) * 150), dy = y + (((f * 13) % 1) * 150);
+
       if (game.map.id === 'desert') {
-        if (f < 0.28) {
+        if (variant === 0) {
+          // 1. Hayvan Kafatası & Kaburga İskeleti
           ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(dx + 12, dy + 8, 18, 7, 0.2, 0, Math.PI*2); ctx.fill();
-          ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(dx, dy, 6.5, 0, Math.PI*2); ctx.fill(); ctx.fillRect(dx - 3, dy + 4, 6, 4);
+          ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(dx, dy, 6.5, 0, Math.PI*2); ctx.fill();
           ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(dx + 8, dy - 2); ctx.lineTo(dx + 28, dy + 6); ctx.moveTo(dx + 13, dy - 7); ctx.lineTo(dx + 10, dy + 7); ctx.moveTo(dx + 20, dy - 5); ctx.lineTo(dx + 17, dy + 9); ctx.stroke();
-        } else if (f < 0.56) {
+          ctx.beginPath(); ctx.moveTo(dx + 8, dy - 2); ctx.lineTo(dx + 28, dy + 6); ctx.moveTo(dx + 14, dy - 7); ctx.lineTo(dx + 11, dy + 7); ctx.moveTo(dx + 21, dy - 5); ctx.lineTo(dx + 18, dy + 9); ctx.stroke();
+        } else if (variant === 1) {
+          // 2. Uzun Saguaro Kaktüsü
           ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(dx + 6, dy + 22, 12, 5, 0, 0, Math.PI*2); ctx.fill();
-          ctx.fillStyle = '#1b5e20'; ctx.beginPath(); ctx.roundRect(dx - 4, dy - 6, 8, 28, 4); ctx.roundRect(dx - 11, dy + 2, 22, 6, 3); ctx.fill();
+          ctx.fillStyle = '#1b5e20'; ctx.beginPath(); ctx.roundRect(dx - 4, dy - 8, 8, 30, 4); ctx.roundRect(dx - 12, dy + 2, 24, 6, 3); ctx.fill();
+        } else if (variant === 2) {
+          // 3. Kırmızı Kumtaşı Kayası
+          ctx.fillStyle = '#9a3412'; ctx.beginPath(); ctx.moveTo(dx-14, dy+8); ctx.lineTo(dx-6, dy-10); ctx.lineTo(dx+10, dy-6); ctx.lineTo(dx+16, dy+8); ctx.fill();
+          ctx.fillStyle = '#c2410c'; ctx.beginPath(); ctx.moveTo(dx-6, dy-10); ctx.lineTo(dx+10, dy-6); ctx.lineTo(dx+2, dy+4); ctx.fill();
+        } else if (variant === 3) {
+          // 4. Kuru Çöl Çalısı
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(dx, dy+6); ctx.lineTo(dx-8, dy-6); ctx.moveTo(dx, dy+6); ctx.lineTo(dx+9, dy-5); ctx.moveTo(dx, dy+6); ctx.lineTo(dx+1, dy-9); ctx.stroke();
+        } else {
+          // 5. Yuvarlak Top Kaktüs + Çiçek
+          ctx.fillStyle = '#2e7d32'; ctx.beginPath(); ctx.arc(dx, dy, 9, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(dx, dy - 8, 3, 0, Math.PI*2); ctx.fill();
         }
       } else if (game.map.id === 'snow') {
-        if (f < 0.34) {
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.2)'; ctx.beginPath(); ctx.ellipse(dx + 8, dy + 20, 20, 8, 0, 0, Math.PI*2); ctx.fill();
-          ctx.fillStyle = '#4a3525'; ctx.fillRect(dx - 3, dy + 10, 6, 10);
+        if (variant === 0) {
+          // 1. Büyük Karlı Çam Ağacı
+          ctx.fillStyle = 'rgba(15,23,42,0.2)'; ctx.beginPath(); ctx.ellipse(dx+8, dy+20, 20, 8, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#4a3525'; ctx.fillRect(dx-3, dy+10, 6, 10);
           ['#1b4332', '#2d6a4f', '#40916c'].forEach((col, idx) => {
             const w = 22 - idx * 4, topY = dy - 16 - idx * 9;
-            ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(dx, topY); ctx.lineTo(dx - w, topY + 20); ctx.lineTo(dx + w, topY + 20); ctx.fill();
-            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(dx, topY); ctx.lineTo(dx - w*0.45, topY + 9); ctx.lineTo(dx + w*0.45, topY + 9); ctx.fill();
+            ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(dx, topY); ctx.lineTo(dx-w, topY+20); ctx.lineTo(dx+w, topY+20); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(dx, topY); ctx.lineTo(dx-w*0.45, topY+9); ctx.lineTo(dx+w*0.45, topY+9); ctx.fill();
           });
-        } else if (f < 0.62) {
-          ctx.fillStyle = 'rgba(144, 224, 239, 0.45)'; ctx.beginPath(); ctx.ellipse(dx, dy, 26, 15, f * 3, 0, Math.PI*2); ctx.fill();
+        } else if (variant === 1) {
+          // 2. Buzul Kristal Kayası
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(dx, dy-14); ctx.lineTo(dx+11, dy+6); ctx.lineTo(dx-11, dy+6); ctx.fill();
+          ctx.fillStyle = '#bae6fd'; ctx.beginPath(); ctx.moveTo(dx, dy-14); ctx.lineTo(dx+5, dy+6); ctx.lineTo(dx-3, dy+6); ctx.fill();
+        } else if (variant === 2) {
+          // 3. Donmuş Göl Aynası
+          ctx.fillStyle = 'rgba(125,211,252,0.45)'; ctx.beginPath(); ctx.ellipse(dx, dy, 26, 14, f*3, 0, Math.PI*2); ctx.fill();
+        } else if (variant === 3) {
+          // 4. Karlı Kütük
+          ctx.fillStyle = '#5c4033'; ctx.beginPath(); ctx.roundRect(dx-12, dy-4, 24, 8, 3); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(dx-11, dy-5, 22, 4, 2); ctx.fill();
+        } else {
+          // 5. İkiz Küçük Çam Fidanları
+          [-10, 10].forEach(ox => {
+            ctx.fillStyle = '#2d6a4f'; ctx.beginPath(); ctx.moveTo(dx+ox, dy-12); ctx.lineTo(dx+ox-9, dy+6); ctx.lineTo(dx+ox+9, dy+6); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(dx+ox, dy-12); ctx.lineTo(dx+ox-4, dy-3); ctx.lineTo(dx+ox+4, dy-3); ctx.fill();
+          });
         }
-      } else if (f < 0.45) {
-        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(dx + 4, dy + 6, 15, 7, 0, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(dx, dy, 11, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = '#2d6a4f'; ctx.beginPath(); ctx.arc(dx + 10, dy + 4, 8, 0, Math.PI*2); ctx.fill();
+      } else {
+        if (variant === 0) {
+          // 1. Meşe Ağacı Tepesi & Gölgesi
+          ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(dx+8, dy+12, 22, 10, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#2d6a4f'; ctx.beginPath(); ctx.arc(dx, dy, 18, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#40916c'; ctx.beginPath(); ctx.arc(dx-5, dy-5, 11, 0, Math.PI*2); ctx.fill();
+        } else if (variant === 1) {
+          // 2. Yosunlu Kaya
+          ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(dx, dy, 12, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#4d7c0f'; ctx.beginPath(); ctx.arc(dx-3, dy-4, 7, 0, Math.PI*2); ctx.fill();
+        } else if (variant === 2) {
+          // 3. Yabani Çiçek Öbeği
+          ['#facc15', '#f43f5e', '#38bdf8'].forEach((c, idx) => {
+            ctx.fillStyle = c; ctx.beginPath(); ctx.arc(dx + (idx-1)*8, dy + (idx%2)*5, 3, 0, Math.PI*2); ctx.fill();
+          });
+        } else if (variant === 3) {
+          // 4. Kesik Ağaç Kütüğü
+          ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(dx, dy, 9, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(dx, dy, 6, 0, Math.PI*2); ctx.fill();
+        } else {
+          // 5. Uzun Bozkır Sazlıkları
+          ctx.strokeStyle = '#84cc16'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(dx-5, dy+6); ctx.lineTo(dx-8, dy-8); ctx.moveTo(dx, dy+6); ctx.lineTo(dx, dy-10); ctx.moveTo(dx+5, dy+6); ctx.lineTo(dx+8, dy-7); ctx.stroke();
+        }
       }
     }
   }
 
-  game.poisonPools.forEach(pp => {
-    ctx.fillStyle = 'rgba(132, 204, 22, 0.35)'; ctx.beginPath(); ctx.arc(pp.x, pp.y, pp.r, 0, Math.PI*2); ctx.fill();
-  });
+  game.poisonPools.forEach(pp => { ctx.fillStyle = 'rgba(132, 204, 22, 0.35)'; ctx.beginPath(); ctx.arc(pp.x, pp.y, pp.r, 0, Math.PI*2); ctx.fill(); });
 
   if (game.bossArena) {
     ctx.strokeStyle = 'rgba(192, 132, 252, 0.85)'; ctx.lineWidth = 7; ctx.setLineDash([18, 10]);
-    ctx.beginPath(); ctx.arc(game.bossArena.x, game.bossArena.y, game.bossArena.r, 0, Math.PI*2); ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(game.bossArena.x, game.bossArena.y, game.bossArena.r, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
   }
 
   game.crates.forEach(cr => {
@@ -944,7 +999,6 @@ function draw(dt) {
     ctx.fillStyle = '#facc15'; ctx.fillRect(cr.x - 16, cr.y - 23, 32 * (cr.hp / cr.maxHp), 5);
   });
 
-  // Haritada Rastgele Çıkan Yıldız Yükseltme Küreleri
   game.skillOrbs.forEach(orb => {
     const r = 13 + Math.sin(orb.pulse) * 3;
     ctx.fillStyle = 'rgba(0, 242, 254, 0.25)'; ctx.beginPath(); ctx.arc(orb.x, orb.y, r + 6, 0, Math.PI*2); ctx.fill();
@@ -953,31 +1007,29 @@ function draw(dt) {
   });
 
   game.gems.forEach(g => {
-    if (g.kind === 'gold') {
-      ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(g.x, g.y, 6.5, 0, Math.PI*2); ctx.fill();
-    } else {
+    if (g.kind === 'gold') { ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(g.x, g.y, 6.5, 0, Math.PI*2); ctx.fill(); }
+    else {
       ctx.fillStyle = g.tier === 'gold' ? '#ffea00' : (g.tier === 'purple' ? '#e040fb' : '#00e5ff');
       ctx.beginPath(); ctx.moveTo(g.x, g.y - 6); ctx.lineTo(g.x + 5, g.y); ctx.lineTo(g.x, g.y + 6); ctx.lineTo(g.x - 5, g.y); ctx.closePath(); ctx.fill();
     }
   });
 
-  // ELİT ZOMBİ & BOSS ÇİZİMLERİ (DÜŞMAN BARLARI KIRMIZI, BOSS BARLARI MOR)
+  // ELİT ZOMBİ & BOSS ÇİZİMLERİ (DÜŞMAN KIRMIZI, BOSS MOR CAN BARI)
   game.enemies.forEach(e => {
     ctx.save(); ctx.translate(e.x, e.y);
     const a = Math.atan2(p.y - e.y, p.x - e.x);
     if (e.type === 'ghost') ctx.globalAlpha = 0.65;
     ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(0, e.r * 0.65, e.r * 0.95, e.r * 0.45, 0, 0, Math.PI*2); ctx.fill();
 
-    const reach = e.lungeAnim > 0 ? 14 : 7, swing = Math.sin(e.walkPhase) * 0.22;
+    const reach = e.lungeAnim > 0 ? 15 : 7, swing = Math.sin(e.walkPhase) * 0.22;
     ctx.strokeStyle = e.color; ctx.lineWidth = e.isBoss ? 11 : 5; ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a + 0.42 + swing)*(e.r + reach), Math.sin(a + 0.42 + swing)*(e.r + reach));
     ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a - 0.42 - swing)*(e.r + reach), Math.sin(a - 0.42 - swing)*(e.r + reach));
     ctx.stroke();
 
-    // Zırhlı Gövde & Enerji Çekirdeği
     ctx.fillStyle = e.armor; ctx.beginPath(); ctx.ellipse(0, 0, e.r * 0.9, e.r * 1.1, a, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle = e.core; ctx.lineWidth = e.isBoss ? 3 : 1.5; ctx.stroke();
+    ctx.strokeStyle = e.core; ctx.lineWidth = e.isBoss ? 3.5 : 1.5; ctx.stroke();
 
     ctx.fillStyle = e.freezeTimer > 0 ? '#38bdf8' : e.color;
     ctx.beginPath(); ctx.arc(Math.cos(a)*3, Math.sin(a)*3, e.r * 0.68, 0, Math.PI*2); ctx.fill();
@@ -988,9 +1040,9 @@ function draw(dt) {
     ctx.fill();
     ctx.restore();
 
-    const bw = e.isBoss ? 78 : 30;
+    const bw = e.isBoss ? 80 : 30;
     ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.fillRect(e.x - bw/2, e.y - e.r - 13, bw, 6);
-    ctx.fillStyle = e.isBoss ? '#a855f7' : '#ef4444'; // BOSS MOR, DÜŞMAN KIRMIZI CAN BARI
+    ctx.fillStyle = e.isBoss ? '#a855f7' : '#ef4444';
     ctx.fillRect(e.x - bw/2, e.y - e.r - 13, bw * Math.max(0, e.hp / e.maxHp), 6);
   });
 
@@ -1006,7 +1058,6 @@ function draw(dt) {
     ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 0.75, s.ang - 0.95, s.ang + 0.95); ctx.stroke();
   });
 
-  // GELİŞMİŞ ATEŞ VE MERMİ İZİ ANİMASYONLARI
   game.bullets.forEach(b => {
     ctx.strokeStyle = b.kind === 'plasma' ? 'rgba(232,121,249,0.5)' : 'rgba(253,224,71,0.45)';
     ctx.lineWidth = b.kind === 'sniper' ? 5 : 3.5;
@@ -1015,10 +1066,7 @@ function draw(dt) {
     ctx.beginPath(); ctx.arc(b.x, b.y, b.kind === 'plasma' ? 6 : 4, 0, Math.PI*2); ctx.fill();
   });
 
-  game.sparks.forEach(sp => {
-    ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.5, 0, Math.PI*2); ctx.fill();
-  });
-
+  game.sparks.forEach(sp => { ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.5, 0, Math.PI*2); ctx.fill(); });
   game.enemyShots.forEach(s => { ctx.fillStyle = '#84cc16'; ctx.beginPath(); ctx.arc(s.x, s.y, 5.5, 0, Math.PI*2); ctx.fill(); });
   game.hammers.forEach(h => {
     ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(h.rot);
@@ -1038,7 +1086,6 @@ function draw(dt) {
     ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(p.x + Math.cos(oa)*65, p.y + Math.sin(oa)*65, 8.5, 0, Math.PI*2); ctx.fill();
   }
 
-  // İNSAN KARAKTER ÇİZİMİ
   ctx.save(); ctx.translate(p.x, p.y);
   ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(0, 12, 16, 8, 0, 0, Math.PI*2); ctx.fill();
   if (p.shieldTimer > 0) { ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI*2); ctx.stroke(); }
